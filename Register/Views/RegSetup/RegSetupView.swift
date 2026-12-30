@@ -24,15 +24,19 @@ struct RegSetupFeature {
   @Dependency(\.zebraScan) var zebraScan
 
   enum Mode: Equatable {
-    case acceptPayments, close, setup
+    case acceptPayments, close, setup, waiver, emergencyContact
 
     var isPresenting: Bool {
       switch self {
-      case .acceptPayments, .close:
+      case .acceptPayments, .close, .waiver, .emergencyContact:
         return true
       default:
         return false
       }
+    }
+
+    var isForm: Bool {
+      self == .waiver || self == .emergencyContact
     }
   }
 
@@ -62,6 +66,8 @@ struct RegSetupFeature {
     var lastEvent: Date? = nil
 
     var mode = Mode.setup
+    /// Where to go back to after a waiver or emergency contact form.
+    var previousMode = Mode.setup
 
     var isConfiguringSquare = false
     var squareIsReady = false
@@ -83,6 +89,8 @@ struct RegSetupFeature {
 
     var squareSetupState: SquareSetupFeature.State? = nil
     var paymentState: PaymentFeature.State? = nil
+    var waiverState: WaiverFeature.State? = nil
+    var emergencyContactState: EmergencyContactFeature.State? = nil
     var printState: PrintFeature.State? = nil
     var scanState: ScanFeature.State = .init()
 
@@ -96,6 +104,19 @@ struct RegSetupFeature {
       } message: {
         TextState(message)
       }
+    }
+
+    mutating func showForm(_ mode: Mode) {
+      if !regState.mode.isForm {
+        regState.previousMode = regState.mode
+      }
+      regState.mode = mode
+    }
+
+    mutating func closeForm() {
+      regState.mode = regState.previousMode
+      waiverState = nil
+      emergencyContactState = nil
     }
 
     func readyForPayments(square: SquareClient) -> Bool {
@@ -141,6 +162,8 @@ struct RegSetupFeature {
     case squareSetupAction(SquareSetupFeature.Action)
     case squareCheckoutAction(SquareCheckoutAction)
     case paymentAction(PaymentFeature.Action)
+    case waiverAction(WaiverFeature.Action)
+    case emergencyContactAction(EmergencyContactFeature.Action)
     case printAction(PrintFeature.Action)
     case scanAction(ScanFeature.Action)
 
@@ -367,6 +390,13 @@ struct RegSetupFeature {
       case .paymentAction:
         return .none
 
+      case .waiverAction(.cancel), .waiverAction(.submitResult(.success)),
+        .emergencyContactAction(.cancel), .emergencyContactAction(.confirmResult(.success)):
+        state.closeForm()
+        return .none
+      case .waiverAction, .emergencyContactAction:
+        return .none
+
       case .showPrint(let show):
         state.regState.isPresentingPrint = show
         state.printState = show ? state.printState ?? .init() : nil
@@ -391,6 +421,12 @@ struct RegSetupFeature {
     }
     .ifLet(\.paymentState, action: \.paymentAction) {
       PaymentFeature()
+    }
+    .ifLet(\.waiverState, action: \.waiverAction) {
+      WaiverFeature()
+    }
+    .ifLet(\.emergencyContactState, action: \.emergencyContactAction) {
+      EmergencyContactFeature()
     }
     .ifLet(\.printState, action: \.printAction) {
       PrintFeature()
@@ -425,12 +461,34 @@ struct RegSetupFeature {
             ))
         }
       }
+    } catch let error as DecodingError {
+      state.setAlert(title: "QR Code Error", message: describe(error))
+      return .none
     } catch {
       state.setAlert(
         title: "QR Code Error",
         message: error.localizedDescription
       )
       return .none
+    }
+  }
+
+  private func describe(_ error: DecodingError) -> String {
+    func field(_ context: DecodingError.Context) -> String {
+      context.codingPath.last?.stringValue ?? "unknown field"
+    }
+
+    switch error {
+    case .keyNotFound(let key, _):
+      return "Missing required field '\(key.stringValue)'."
+    case .valueNotFound(_, let context):
+      return "No value found for field '\(field(context))'."
+    case .typeMismatch(_, let context):
+      return "Wrong type for field '\(field(context))'."
+    case .dataCorrupted(let context):
+      return "Invalid data: \(context.debugDescription)"
+    @unknown default:
+      return error.localizedDescription
     }
   }
 
@@ -657,6 +715,16 @@ struct RegSetupFeature {
         }
       }
 
+    case .success(.waiverPrompt(let waiver)):
+      state.waiverState = .init(waiver: waiver)
+      state.showForm(.waiver)
+      return .none
+
+    case .success(.emergencyContactPrompt(let prompt)):
+      state.emergencyContactState = .init(prompt: prompt)
+      state.showForm(.emergencyContact)
+      return .none
+
     case .success(.registrationDisplay(let display)):
       state.paymentState?.showingRegistration = true
       state.paymentState?.regWebActionPublisher.send(
@@ -774,6 +842,18 @@ struct RegSetupView: View {
           case .close:
             ClosedView(themeColor: store.config?.parsedColor ?? Register.fallbackThemeColor)
               .persistentSystemOverlays(.hidden)
+
+          case .waiver:
+            if let store = store.scope(state: \.waiverState, action: \.waiverAction) {
+              WaiverView(store: store)
+            }
+
+          case .emergencyContact:
+            if let store = store.scope(
+              state: \.emergencyContactState, action: \.emergencyContactAction)
+            {
+              EmergencyContactView(store: store)
+            }
 
           default:
             Text("Invalid Mode!")

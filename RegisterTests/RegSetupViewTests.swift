@@ -22,7 +22,8 @@ final class RegSetupViewTests: XCTestCase {
       $0.square.isAuthorized = { true }
       $0.config.load = { .mock }
       $0.apis.setUpEvents = { _ in .none }
-      $0.zebra.events = { AsyncStream.finished }
+      $0.zebraPrint.events = { AsyncStream.finished }
+      $0.zebraScan.events = { AsyncStream.finished }
     }
 
     await store.send(.appeared) {
@@ -44,7 +45,8 @@ final class RegSetupViewTests: XCTestCase {
       $0.square.isAuthorized = { true }
       $0.config.load = { nil }
       $0.apis.setUpEvents = { _ in .none }
-      $0.zebra.events = { AsyncStream.finished }
+      $0.zebraPrint.events = { AsyncStream.finished }
+      $0.zebraScan.events = { AsyncStream.finished }
     }
 
     await store.send(.appeared) {
@@ -167,7 +169,7 @@ final class RegSetupViewTests: XCTestCase {
     ) {
       Feature()
     } withDependencies: {
-      $0.apis.notifyFrontend = { _, _ in }
+      $0.apis.notifyFrontend = { _ in }
       $0.apis.squareTransactionCompleted = { _, tx in
         XCTAssertEqual(tx, .mock)
         expectation.fulfill()

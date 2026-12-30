@@ -31,6 +31,7 @@
 		E149253C2F2454F500B5B771 /* PrintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E149253B2F2454F300B5B771 /* PrintView.swift */; };
 		E1553F83297A33750081A6EF /* RegSetupConfigViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1553F82297A33750081A6EF /* RegSetupConfigViewTests.swift */; };
 		E1553F85297A37160081A6EF /* RegSetupViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1553F84297A37160081A6EF /* RegSetupViewTests.swift */; };
+		E1F057802D8A0000001F0007 /* FormPromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F057812D8A0000001F0008 /* FormPromptTests.swift */; };
 		E15CFC7C297796DB00675A5D /* SquareCheckoutDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15CFC7B297796DB00675A5D /* SquareCheckoutDelegate.swift */; };
 		E15CFC7E2978B97400675A5D /* NameValueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15CFC7D2978B97400675A5D /* NameValueView.swift */; };
 		E15CFC802978B9C600675A5D /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15CFC7F2978B9C600675A5D /* LocationManager.swift */; };
@@ -54,6 +55,8 @@
 		E1ED630F297A094F005343A9 /* PaymentViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1ED630E297A094F005343A9 /* PaymentViewTests.swift */; };
 		E1ED6318297A0F62005343A9 /* SquareSetupViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1ED6317297A0F62005343A9 /* SquareSetupViewTests.swift */; };
 		E1ED631A297A10BA005343A9 /* AVAudioSessionClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1ED6319297A10BA005343A9 /* AVAudioSessionClient.swift */; };
+		E1F0577A2D8A0000001F0001 /* WaiverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F0577B2D8A0000001F0002 /* WaiverView.swift */; };
+		E1F0577D2D8A0000001F0004 /* EmergencyContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F0577E2D8A0000001F0005 /* EmergencyContactView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,6 +102,7 @@
 		E149253B2F2454F300B5B771 /* PrintView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintView.swift; sourceTree = "<group>"; };
 		E1553F82297A33750081A6EF /* RegSetupConfigViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegSetupConfigViewTests.swift; sourceTree = "<group>"; };
 		E1553F84297A37160081A6EF /* RegSetupViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegSetupViewTests.swift; sourceTree = "<group>"; };
+		E1F057812D8A0000001F0008 /* FormPromptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormPromptTests.swift; sourceTree = "<group>"; };
 		E15CFC7B297796DB00675A5D /* SquareCheckoutDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareCheckoutDelegate.swift; sourceTree = "<group>"; };
 		E15CFC7D2978B97400675A5D /* NameValueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameValueView.swift; sourceTree = "<group>"; };
 		E15CFC7F2978B9C600675A5D /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
@@ -118,6 +122,8 @@
 		E1ED630E297A094F005343A9 /* PaymentViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentViewTests.swift; sourceTree = "<group>"; };
 		E1ED6317297A0F62005343A9 /* SquareSetupViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareSetupViewTests.swift; sourceTree = "<group>"; };
 		E1ED6319297A10BA005343A9 /* AVAudioSessionClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVAudioSessionClient.swift; sourceTree = "<group>"; };
+		E1F0577B2D8A0000001F0002 /* WaiverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaiverView.swift; sourceTree = "<group>"; };
+		E1F0577E2D8A0000001F0005 /* EmergencyContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyContactView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -210,6 +216,7 @@
 				E1ED6317297A0F62005343A9 /* SquareSetupViewTests.swift */,
 				E1553F82297A33750081A6EF /* RegSetupConfigViewTests.swift */,
 				E1553F84297A37160081A6EF /* RegSetupViewTests.swift */,
+				E1F057812D8A0000001F0008 /* FormPromptTests.swift */,
 			);
 			path = RegisterTests;
 			sourceTree = "<group>";
@@ -230,6 +237,8 @@
 				E1ED6309297A0142005343A9 /* RegSetup */,
 				E1ED630A297A0159005343A9 /* Payment */,
 				E1ED630D297A01A4005343A9 /* Closed */,
+				E1F0577C2D8A0000001F0003 /* Waiver */,
+			E1F0577F2D8A0000001F0006 /* EmergencyContact */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -310,6 +319,22 @@
 				E1327EDE29750F6C001DF7D6 /* ClosedView.swift */,
 			);
 			path = Closed;
+			sourceTree = "<group>";
+		};
+		E1F0577C2D8A0000001F0003 /* Waiver */ = {
+			isa = PBXGroup;
+			children = (
+				E1F0577B2D8A0000001F0002 /* WaiverView.swift */,
+			);
+			path = Waiver;
+			sourceTree = "<group>";
+		};
+		E1F0577F2D8A0000001F0006 /* EmergencyContact */ = {
+			isa = PBXGroup;
+			children = (
+				E1F0577E2D8A0000001F0005 /* EmergencyContactView.swift */,
+			);
+			path = EmergencyContact;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -520,6 +545,8 @@
 				E1327EE329751F0D001DF7D6 /* CurrentTimeView.swift in Sources */,
 				E1ED631A297A10BA005343A9 /* AVAudioSessionClient.swift in Sources */,
 				E1327EE92975C1D6001DF7D6 /* TwoColumnLayout.swift in Sources */,
+				E1F0577A2D8A0000001F0001 /* WaiverView.swift in Sources */,
+				E1F0577D2D8A0000001F0004 /* EmergencyContactView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -531,6 +558,7 @@
 				E1ED630F297A094F005343A9 /* PaymentViewTests.swift in Sources */,
 				E1553F83297A33750081A6EF /* RegSetupConfigViewTests.swift in Sources */,
 				E1553F85297A37160081A6EF /* RegSetupViewTests.swift in Sources */,
+				E1F057802D8A0000001F0007 /* FormPromptTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

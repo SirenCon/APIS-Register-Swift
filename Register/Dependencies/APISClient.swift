@@ -24,6 +24,7 @@ enum TerminalEvent: Equatable {
 
   case cartClear
   case cartUpdate(TerminalCart)
+  case emergencyContactPrompt(EmergencyContactPrompt)
   case print(TerminalPrint)
   case process(TerminalProcess)
   case registrationCancel
@@ -31,6 +32,7 @@ enum TerminalEvent: Equatable {
   case state(TerminalState)
   case updateConfig(Config)
   case updateToken(TerminalSquareToken)
+  case waiverPrompt(WaiverPrompt)
 }
 
 extension TerminalEvent {
@@ -41,6 +43,9 @@ extension TerminalEvent {
     case "payment/cart/update":
       let cart = try JSONDecoder().decode(TerminalCart.self, from: data)
       self = .cartUpdate(cart)
+    case "payment/emergencycontact/prompt":
+      let prompt = try JSONDecoder().decode(EmergencyContactPrompt.self, from: data)
+      self = .emergencyContactPrompt(prompt)
     case "payment/print":
       let print = try JSONDecoder().decode(TerminalPrint.self, from: data)
       self = .print(print)
@@ -61,6 +66,9 @@ extension TerminalEvent {
     case "payment/update/token":
       let token = try JSONDecoder().decode(TerminalSquareToken.self, from: data)
       self = .updateToken(token)
+    case "payment/waiver/prompt":
+      let prompt = try JSONDecoder().decode(WaiverPrompt.self, from: data)
+      self = .waiverPrompt(prompt)
     default:
       throw ApisError.unknownEvent
     }
@@ -74,6 +82,51 @@ extension TerminalEvent {
       return false
     }
   }
+}
+
+struct WaiverPrompt: Equatable, Codable {
+  let orderReference: String
+  let name: String
+  let address: String
+  let city: String
+  let state: String
+  let zipcode: String
+  let date: String
+  let emergencyContactName: String
+  let emergencyContactRelationship: String
+  let emergencyContactPhone: String
+
+  static let mock = Self(
+    orderReference: "MOCK-REF",
+    name: "John Doe",
+    address: "123 Main St",
+    city: "Rhinelander",
+    state: "WI",
+    zipcode: "54501",
+    date: "2026-05-27",
+    emergencyContactName: "Jane Doe",
+    emergencyContactRelationship: "Spouse",
+    emergencyContactPhone: "555-867-5309"
+  )
+}
+
+/// The staff web page passes this on to the server, which creates the signed PDF.
+struct SignedWaiver: Equatable, Codable {
+  let orderReference: String
+  /// PNG, base64 encoded
+  let signature: String
+  let emailCopy: Bool
+}
+
+struct EmergencyContactPrompt: Equatable, Codable {
+  let orderReference: String
+}
+
+struct EmergencyContact: Equatable, Codable {
+  let orderReference: String
+  let name: String
+  let relationship: String
+  let phone: String
 }
 
 struct TerminalPrint: Equatable, Codable {
@@ -252,7 +305,7 @@ struct SquareCompletedTransaction: Equatable, Codable {
 enum ApisError: LocalizedError {
   case invalidHost
   case badResponse(Int)
-  case subscriptionError
+  case subscriptionError(String)
   case unknownEvent
   case eventsNotConfigured
 
@@ -262,8 +315,8 @@ enum ApisError: LocalizedError {
       return "API host did not appear to be a valid URL."
     case .badResponse(let statusCode):
       return "Got wrong status code from API: \(statusCode)."
-    case .subscriptionError:
-      return "Could not subscribe to events."
+    case .subscriptionError(let detail):
+      return detail
     case .unknownEvent:
       return "Got unknown event."
     case .eventsNotConfigured:
